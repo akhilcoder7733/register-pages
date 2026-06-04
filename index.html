@@ -1,0 +1,1122 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="academic-blue">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduPortal Registration Showcase</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        th: {
+                            bg: 'var(--bg)',
+                            'bg-s': 'var(--bg-secondary)',
+                            card: 'var(--card)',
+                            'card-h': 'var(--card-hover)',
+                            accent: 'var(--accent)',
+                            'accent-h': 'var(--accent-hover)',
+                            'accent-l': 'var(--accent-light)',
+                            'accent-d': 'var(--accent-dark)',
+                            text: 'var(--text)',
+                            'text-s': 'var(--text-secondary)',
+                            muted: 'var(--muted)',
+                            border: 'var(--border)',
+                            input: 'var(--input-bg)',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* ===== THEME VARIABLES ===== */
+        [data-theme="academic-blue"] {
+            --bg: #f0f4f8; --bg-secondary: #e2e8f0; --card: #ffffff; --card-hover: #f8fafc;
+            --accent: #2563eb; --accent-hover: #1d4ed8; --accent-light: #dbeafe; --accent-dark: #1e40af;
+            --text: #1e293b; --text-secondary: #475569; --muted: #94a3b8; --border: #e2e8f0;
+            --input-bg: #f8fafc; --glass-bg: rgba(255,255,255,0.72); --glass-border: rgba(255,255,255,0.4);
+            --gradient-start: #2563eb; --gradient-end: #7c3aed;
+            --shadow-sm: 0 1px 2px rgba(0,0,0,0.05); --shadow: 0 4px 6px -1px rgba(0,0,0,0.08);
+            --shadow-lg: 0 10px 25px -5px rgba(0,0,0,0.1);
+        }
+        [data-theme="emerald-campus"] {
+            --bg: #ecfdf5; --bg-secondary: #d1fae5; --card: #ffffff; --card-hover: #f0fdf4;
+            --accent: #059669; --accent-hover: #047857; --accent-light: #d1fae5; --accent-dark: #065f46;
+            --text: #1e293b; --text-secondary: #475569; --muted: #6b7280; --border: #d1fae5;
+            --input-bg: #f0fdf4; --glass-bg: rgba(255,255,255,0.75); --glass-border: rgba(209,250,229,0.5);
+            --gradient-start: #059669; --gradient-end: #0d9488;
+            --shadow-sm: 0 1px 2px rgba(0,0,0,0.04); --shadow: 0 4px 6px -1px rgba(0,0,0,0.06);
+            --shadow-lg: 0 10px 25px -5px rgba(0,0,0,0.08);
+        }
+        [data-theme="dark-scholar"] {
+            --bg: #0f172a; --bg-secondary: #1e293b; --card: #1e293b; --card-hover: #273548;
+            --accent: #3b82f6; --accent-hover: #2563eb; --accent-light: rgba(59,130,246,0.15); --accent-dark: #1d4ed8;
+            --text: #f1f5f9; --text-secondary: #cbd5e1; --muted: #64748b; --border: #334155;
+            --input-bg: #0f172a; --glass-bg: rgba(30,41,59,0.82); --glass-border: rgba(51,65,85,0.5);
+            --gradient-start: #3b82f6; --gradient-end: #8b5cf6;
+            --shadow-sm: 0 1px 2px rgba(0,0,0,0.3); --shadow: 0 4px 6px -1px rgba(0,0,0,0.35);
+            --shadow-lg: 0 10px 25px -5px rgba(0,0,0,0.45);
+        }
+        [data-theme="royal-purple"] {
+            --bg: #130d1e; --bg-secondary: #1f1533; --card: #231740; --card-hover: #2d1f55;
+            --accent: #8b5cf6; --accent-hover: #7c3aed; --accent-light: rgba(139,92,246,0.15); --accent-dark: #6d28d9;
+            --text: #f1f5f9; --text-secondary: #c4b5fd; --muted: #7c6f9e; --border: #3d2a6e;
+            --input-bg: #1a1030; --glass-bg: rgba(35,23,64,0.82); --glass-border: rgba(61,42,110,0.5);
+            --gradient-start: #8b5cf6; --gradient-end: #ec4899;
+            --shadow-sm: 0 1px 2px rgba(0,0,0,0.35); --shadow: 0 4px 6px -1px rgba(0,0,0,0.4);
+            --shadow-lg: 0 10px 25px -5px rgba(0,0,0,0.5);
+        }
+
+        /* ===== BASE ===== */
+        * { box-sizing: border-box; }
+        body {
+            background: var(--bg);
+            color: var(--text);
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            margin: 0;
+            transition: background-color 0.4s ease, color 0.4s ease;
+        }
+        input, select, textarea, button { font-family: inherit; }
+
+        /* ===== SCROLLBAR ===== */
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: var(--bg); }
+        ::-webkit-scrollbar-thumb { background: var(--muted); border-radius: 3px; }
+
+        /* ===== ANIMATIONS ===== */
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        @keyframes slideUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes scaleIn { from { opacity: 0; transform: scale(0.96); } to { opacity: 1; transform: scale(1); } }
+        @keyframes float1 { 0%,100% { transform: translate(0,0) rotate(0deg); } 50% { transform: translate(30px,-25px) rotate(8deg); } }
+        @keyframes float2 { 0%,100% { transform: translate(0,0) rotate(0deg); } 50% { transform: translate(-20px,30px) rotate(-5deg); } }
+        @keyframes float3 { 0%,100% { transform: translate(0,0); } 50% { transform: translate(15px,20px); } }
+        @keyframes spin { to { transform: rotate(360deg); } }
+        @keyframes toastIn { from { opacity:0; transform: translateX(-100%); } to { opacity:1; transform: translateX(0); } }
+        @keyframes toastOut { from { opacity:1; transform: translateX(0); } to { opacity:0; transform: translateX(-100%); } }
+        @keyframes pulse-ring { 0% { transform: scale(0.9); opacity: 0.7; } 100% { transform: scale(1.3); opacity: 0; } }
+        @keyframes stepSlideIn { from { opacity:0; transform: translateX(30px); } to { opacity:1; transform: translateX(0); } }
+        @keyframes checkmark { 0% { stroke-dashoffset: 24; } 100% { stroke-dashoffset: 0; } }
+
+        .animate-fade { animation: fadeIn 0.5s ease both; }
+        .animate-slide-up { animation: slideUp 0.5s ease both; }
+        .animate-scale { animation: scaleIn 0.4s ease both; }
+
+        /* ===== TAB BUTTONS ===== */
+        .tab-btn {
+            padding: 8px 18px; border-radius: 9999px; font-size: 13px; font-weight: 600;
+            white-space: nowrap; border: 1.5px solid var(--border); background: transparent;
+            color: var(--text-secondary); cursor: pointer; transition: all 0.25s ease;
+        }
+        .tab-btn:hover { border-color: var(--accent); color: var(--accent); }
+        .tab-btn.active {
+            background: var(--accent); color: #fff; border-color: var(--accent);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+        }
+
+        /* ===== DESIGN PANELS ===== */
+        .design-panel { display: none; min-height: 100vh; }
+        .design-panel.active { display: block; animation: fadeIn 0.4s ease; }
+
+        /* ===== GLASS CARD ===== */
+        .glass-card {
+            background: var(--glass-bg); backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px);
+            border: 1px solid var(--glass-border); border-radius: 20px;
+            box-shadow: var(--shadow-lg);
+        }
+
+        /* ===== FORM INPUTS ===== */
+        .fi {
+            width: 100%; padding: 12px 16px; border-radius: 10px; border: 1.5px solid var(--border);
+            background: var(--input-bg); color: var(--text); font-size: 14px; outline: none;
+            transition: border-color 0.2s, box-shadow 0.2s, background-color 0.3s;
+        }
+        .fi:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-light); }
+        .fi.error { border-color: #ef4444; box-shadow: 0 0 0 3px rgba(239,68,68,0.15); }
+        .fi.success { border-color: #22c55e; box-shadow: 0 0 0 3px rgba(34,197,94,0.15); }
+        .fi::placeholder { color: var(--muted); }
+        select.fi { cursor: pointer; appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='%2394a3b8' viewBox='0 0 16 16'%3E%3Cpath d='M4 6l4 4 4-4'/%3E%3C/svg%3E");
+            background-repeat: no-repeat; background-position: right 12px center;
+        }
+
+        /* ===== CUSTOM CHECKBOX ===== */
+        .cbox { appearance: none; width: 20px; height: 20px; border: 2px solid var(--border);
+            border-radius: 5px; cursor: pointer; flex-shrink: 0; position: relative;
+            transition: all 0.2s; background: var(--input-bg); }
+        .cbox:checked { background: var(--accent); border-color: var(--accent); }
+        .cbox:checked::after {
+            content: ''; position: absolute; left: 5px; top: 1px; width: 6px; height: 11px;
+            border: solid #fff; border-width: 0 2.5px 2.5px 0; transform: rotate(45deg);
+        }
+        .cbox:focus-visible { box-shadow: 0 0 0 3px var(--accent-light); }
+
+        /* ===== FLOATING LABEL (Design 3) ===== */
+        .fl-group { position: relative; }
+        .fl-group input, .fl-group select {
+            width: 100%; padding: 20px 16px 8px; border-radius: 8px; border: none;
+            border-bottom: 2px solid var(--border); background: var(--input-bg);
+            color: var(--text); font-size: 15px; outline: none; transition: border-color 0.2s;
+        }
+        .fl-group select { cursor: pointer; appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='%2394a3b8' viewBox='0 0 16 16'%3E%3Cpath d='M4 6l4 4 4-4'/%3E%3C/svg%3E");
+            background-repeat: no-repeat; background-position: right 12px center;
+        }
+        .fl-group label {
+            position: absolute; left: 16px; top: 50%; transform: translateY(-50%);
+            color: var(--muted); font-size: 15px; pointer-events: none;
+            transition: all 0.2s ease;
+        }
+        .fl-group input:focus, .fl-group select:focus { border-bottom-color: var(--accent); }
+        .fl-group input:focus ~ label, .fl-group input:not(:placeholder-shown) ~ label,
+        .fl-group select:focus ~ label, .fl-group select:valid ~ label {
+            top: 10px; transform: translateY(0); font-size: 11px; color: var(--accent); font-weight: 600;
+        }
+
+        /* ===== MATERIAL ELEVATION ===== */
+        .mat-1 { box-shadow: 0 1px 3px rgba(0,0,0,0.12), 0 1px 2px rgba(0,0,0,0.24); }
+        .mat-2 { box-shadow: 0 3px 6px rgba(0,0,0,0.16), 0 3px 6px rgba(0,0,0,0.23); }
+        .mat-4 { box-shadow: 0 10px 20px rgba(0,0,0,0.19), 0 6px 6px rgba(0,0,0,0.23); }
+
+        /* ===== RIPPLE ===== */
+        .ripple-btn { position: relative; overflow: hidden; }
+        .ripple-btn .ripple-effect {
+            position: absolute; border-radius: 50%; background: rgba(255,255,255,0.35);
+            transform: scale(0); animation: ripple-anim 0.6s ease-out; pointer-events: none;
+        }
+        @keyframes ripple-anim { to { transform: scale(4); opacity: 0; } }
+
+        /* ===== PASSWORD TOGGLE ===== */
+        .pw-wrap { position: relative; }
+        .pw-wrap input { padding-right: 44px; }
+        .pw-toggle {
+            position: absolute; right: 4px; top: 50%; transform: translateY(-50%);
+            width: 36px; height: 36px; border: none; background: transparent;
+            color: var(--muted); cursor: pointer; display: flex; align-items: center;
+            justify-content: center; border-radius: 8px; transition: color 0.2s, background 0.2s;
+        }
+        .pw-toggle:hover { color: var(--accent); background: var(--accent-light); }
+
+        /* ===== STRENGTH METER ===== */
+        .str-meter { display: flex; gap: 4px; margin-top: 6px; }
+        .str-bar { height: 4px; flex: 1; border-radius: 2px; background: var(--border); transition: background 0.3s; }
+        .str-bar.weak { background: #ef4444; } .str-bar.fair { background: #f97316; }
+        .str-bar.good { background: #eab308; } .str-bar.strong { background: #22c55e; }
+        .str-text { font-size: 11px; margin-top: 3px; color: var(--muted); }
+
+        /* ===== FILE UPLOAD ===== */
+        .file-zone {
+            border: 2px dashed var(--border); border-radius: 12px; padding: 24px;
+            text-align: center; cursor: pointer; transition: border-color 0.2s, background 0.2s;
+        }
+        .file-zone:hover { border-color: var(--accent); background: var(--accent-light); }
+        .file-zone.has-file { border-color: var(--accent); border-style: solid; }
+
+        /* ===== TOAST ===== */
+        .toast-item {
+            animation: toastIn 0.35s ease; padding: 14px 20px; border-radius: 12px;
+            display: flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 500;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.15); min-width: 280px;
+        }
+        .toast-item.removing { animation: toastOut 0.3s ease forwards; }
+        .toast-success { background: #22c55e; color: #fff; }
+        .toast-error { background: #ef4444; color: #fff; }
+        .toast-info { background: var(--accent); color: #fff; }
+
+        /* ===== LOADING SPINNER ===== */
+        .spinner { display: inline-block; width: 18px; height: 18px; border: 2.5px solid rgba(255,255,255,0.3);
+            border-top-color: #fff; border-radius: 50%; animation: spin 0.6s linear infinite; vertical-align: middle; }
+
+        /* ===== WIZARD STEP ===== */
+        .wiz-step { display: none; }
+        .wiz-step.active { display: block; animation: stepSlideIn 0.4s ease; }
+
+        /* ===== SIDEBAR (Design 4) ===== */
+        .sidebar-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 40; }
+        .sidebar-overlay.open { display: block; }
+
+        /* ===== THEME PANEL ===== */
+        .theme-btn {
+            display: flex; align-items: center; gap: 10px; width: 100%; padding: 10px 14px;
+            border: none; background: transparent; color: var(--text); font-size: 13px;
+            cursor: pointer; border-radius: 10px; transition: background 0.2s; text-align: left;
+        }
+        .theme-btn:hover { background: var(--accent-light); }
+        .theme-btn.active-theme { background: var(--accent-light); font-weight: 600; }
+        .theme-dot { width: 18px; height: 18px; border-radius: 50%; flex-shrink: 0; border: 2px solid rgba(255,255,255,0.2); }
+
+        /* ===== MISC ===== */
+        .form-label { display: block; font-size: 13px; font-weight: 600; color: var(--text-secondary); margin-bottom: 6px; }
+        .error-msg { font-size: 12px; color: #ef4444; margin-top: 4px; display: none; }
+        .error-msg.show { display: block; }
+        .btn-primary {
+            display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+            padding: 13px 28px; border-radius: 12px; border: none; background: var(--accent);
+            color: #fff; font-size: 15px; font-weight: 600; cursor: pointer;
+            transition: all 0.25s; box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+        }
+        .btn-primary:hover { background: var(--accent-hover); transform: translateY(-1px); box-shadow: 0 4px 14px rgba(0,0,0,0.18); }
+        .btn-primary:active { transform: translateY(0); }
+        .btn-primary:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
+        .btn-outline {
+            display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+            padding: 12px 24px; border-radius: 12px; border: 1.5px solid var(--border);
+            background: transparent; color: var(--text); font-size: 14px; font-weight: 600;
+            cursor: pointer; transition: all 0.25s;
+        }
+        .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+        .section-title { font-size: 16px; font-weight: 700; color: var(--text); margin-bottom: 16px;
+            padding-bottom: 8px; border-bottom: 2px solid var(--accent); display: inline-block; }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- ========== TOP BAR ========== -->
+<header class="fixed top-0 left-0 right-0 z-50 bg-th-card/90 backdrop-blur-lg border-b border-th-border" style="transition: background-color 0.4s, border-color 0.4s;">
+    <div class="max-w-7xl mx-auto px-4 py-3 flex items-center justify-between gap-4">
+        <div class="flex items-center gap-2.5 flex-shrink-0">
+            <div class="w-9 h-9 rounded-xl flex items-center justify-center text-white font-bold text-sm" style="background: linear-gradient(135deg, var(--gradient-start), var(--gradient-end));">EP</div>
+            <span class="font-bold text-th-text text-base hidden sm:block">EduPortal</span>
+        </div>
+        <nav class="flex gap-2 overflow-x-auto no-scrollbar py-1" aria-label="Design selector">
+            <button class="tab-btn active" data-design="1" aria-label="Design 1">Design 1</button>
+            <button class="tab-btn" data-design="2" aria-label="Design 2">Design 2</button>
+            <button class="tab-btn" data-design="3" aria-label="Design 3">Design 3</button>
+            <button class="tab-btn" data-design="4" aria-label="Design 4">Design 4</button>
+            <button class="tab-btn" data-design="5" aria-label="Design 5">Design 5</button>
+        </nav>
+    </div>
+    <p id="designDesc" class="text-center text-th-muted text-xs pb-2 px-4 transition-opacity duration-300">Modern University Portal — Glassmorphism Design</p>
+</header>
+
+<!-- ========== DESIGN 1: GLASSMORPHISM UNIVERSITY ========== -->
+<section id="design1" class="design-panel active pt-20 pb-12 px-4 relative overflow-hidden">
+    <!-- Floating shapes -->
+    <div class="absolute top-20 -left-32 w-72 h-72 rounded-full opacity-30 blur-3xl" style="background: var(--gradient-start); animation: float1 8s ease-in-out infinite;"></div>
+    <div class="absolute bottom-20 -right-24 w-80 h-80 rounded-full opacity-25 blur-3xl" style="background: var(--gradient-end); animation: float2 10s ease-in-out infinite;"></div>
+    <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 rounded-full opacity-15 blur-3xl" style="background: var(--accent); animation: float3 12s ease-in-out infinite;"></div>
+
+    <div class="glass-card max-w-2xl mx-auto p-8 sm:p-10 relative z-10 animate-slide-up">
+        <!-- Logo -->
+        <div class="text-center mb-8">
+            <div class="w-20 h-20 mx-auto rounded-2xl flex items-center justify-center mb-4 text-white" style="background: linear-gradient(135deg, var(--gradient-start), var(--gradient-end)); box-shadow: 0 8px 24px rgba(0,0,0,0.2);">
+                <i data-lucide="graduation-cap" class="w-10 h-10"></i>
+            </div>
+            <h1 class="text-2xl sm:text-3xl font-extrabold text-th-text">Student Registration</h1>
+            <p class="text-th-muted text-sm mt-1">EduPortal — Academic Year 2025-2026</p>
+        </div>
+
+        <form class="reg-form space-y-6" onsubmit="return false;">
+            <!-- Student Info -->
+            <div>
+                <h3 class="section-title">Student Information</h3>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div><label class="form-label">Full Name</label><input type="text" class="fi" placeholder="John Doe"></div>
+                    <div><label class="form-label">Email Address</label><input type="email" class="fi" placeholder="john@university.edu"></div>
+                    <div><label class="form-label">Phone Number</label><input type="tel" class="fi" placeholder="+1 (555) 000-0000"></div>
+                    <div><label class="form-label">Student ID</label><input type="text" class="fi" placeholder="STU-2025-001"></div>
+                    <div><label class="form-label">Date of Birth</label><input type="date" class="fi"></div>
+                    <div><label class="form-label">Gender</label><select class="fi"><option value="">Select gender</option><option>Male</option><option>Female</option><option>Non-binary</option><option>Prefer not to say</option></select></div>
+                </div>
+            </div>
+            <!-- Academic Info -->
+            <div>
+                <h3 class="section-title">Academic Information</h3>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div><label class="form-label">Department</label><select class="fi"><option value="">Select department</option><option>Computer Science</option><option>Electrical Engineering</option><option>Mechanical Engineering</option><option>Civil Engineering</option><option>Business Administration</option><option>Mathematics</option><option>Physics</option><option>Chemistry</option></select></div>
+                    <div><label class="form-label">Course</label><select class="fi"><option value="">Select course</option><option>B.Tech</option><option>B.E.</option><option>B.Sc</option><option>B.Com</option><option>BBA</option><option>M.Tech</option><option>M.Sc</option><option>MBA</option></select></div>
+                    <div><label class="form-label">Semester</label><select class="fi"><option value="">Select semester</option><option>1st</option><option>2nd</option><option>3rd</option><option>4th</option><option>5th</option><option>6th</option><option>7th</option><option>8th</option></select></div>
+                    <div><label class="form-label">Year of Study</label><select class="fi"><option value="">Select year</option><option>1st Year</option><option>2nd Year</option><option>3rd Year</option><option>4th Year</option><option>5th Year</option></select></div>
+                </div>
+            </div>
+            <!-- Account Info -->
+            <div>
+                <h3 class="section-title">Account Information</h3>
+                <div class="space-y-4">
+                    <div><label class="form-label">Username</label><input type="text" class="fi" placeholder="johndoe2025"></div>
+                    <div><label class="form-label">Password</label>
+                        <div class="pw-wrap"><input type="password" class="fi pw-strength" placeholder="Create a strong password"><button type="button" class="pw-toggle" aria-label="Toggle password"><i data-lucide="eye" class="w-5 h-5"></i></button></div>
+                        <div class="str-meter"><div class="str-bar"></div><div class="str-bar"></div><div class="str-bar"></div><div class="str-bar"></div></div>
+                        <div class="str-text"></div>
+                    </div>
+                    <div><label class="form-label">Confirm Password</label>
+                        <div class="pw-wrap"><input type="password" class="fi" placeholder="Repeat your password"><button type="button" class="pw-toggle" aria-label="Toggle password"><i data-lucide="eye" class="w-5 h-5"></i></button></div>
+                    </div>
+                </div>
+            </div>
+            <!-- Photo Upload -->
+            <div>
+                <label class="form-label">Profile Photo</label>
+                <div class="file-zone" role="button" tabindex="0" aria-label="Upload profile photo">
+                    <input type="file" accept="image/*" class="hidden">
+                    <i data-lucide="upload-cloud" class="w-8 h-8 mx-auto text-th-muted mb-2"></i>
+                    <p class="text-sm text-th-text-s font-medium">Click to upload or drag and drop</p>
+                    <p class="text-xs text-th-muted mt-1">PNG, JPG up to 5MB</p>
+                </div>
+            </div>
+            <!-- Checkboxes -->
+            <div class="space-y-3">
+                <label class="flex items-start gap-3 cursor-pointer"><input type="checkbox" class="cbox mt-0.5"><span class="text-sm text-th-text-s">I agree to the <a href="#" class="text-th-accent font-medium hover:underline">Terms & Conditions</a> and <a href="#" class="text-th-accent font-medium hover:underline">Privacy Policy</a></span></label>
+                <label class="flex items-start gap-3 cursor-pointer"><input type="checkbox" class="cbox mt-0.5" checked><span class="text-sm text-th-text-s">Subscribe to newsletter for academic updates</span></label>
+            </div>
+            <!-- Submit -->
+            <button type="submit" class="btn-primary w-full ripple-btn submit-btn"><i data-lucide="user-plus" class="w-5 h-5"></i> Create Student Account</button>
+            <p class="text-center text-sm text-th-muted">Already registered? <a href="#" class="text-th-accent font-semibold hover:underline">Sign in here</a></p>
+        </form>
+    </div>
+</section>
+
+<!-- ========== DESIGN 2: SPLIT SCREEN ========== -->
+<section id="design2" class="design-panel pt-16">
+    <div class="flex min-h-screen">
+        <!-- Left Panel -->
+        <div class="hidden lg:flex lg:w-5/12 relative overflow-hidden flex-col justify-between p-10 xl:p-14 text-white" style="background: linear-gradient(160deg, var(--gradient-start), var(--gradient-end));">
+            <div class="absolute top-0 right-0 w-80 h-80 rounded-full bg-white/10 -translate-y-1/2 translate-x-1/3"></div>
+            <div class="absolute bottom-0 left-0 w-60 h-60 rounded-full bg-white/10 translate-y-1/3 -translate-x-1/4"></div>
+            <div class="absolute top-1/3 right-12 w-20 h-20 rounded-xl bg-white/10 rotate-12"></div>
+            <div class="relative z-10">
+                <div class="flex items-center gap-3 mb-10">
+                    <div class="w-12 h-12 rounded-xl bg-white/20 backdrop-blur flex items-center justify-center"><i data-lucide="graduation-cap" class="w-7 h-7"></i></div>
+                    <span class="text-xl font-bold">EduPortal</span>
+                </div>
+                <h2 class="text-4xl xl:text-5xl font-extrabold leading-tight mb-6">Start Your<br>Academic Journey</h2>
+                <p class="text-white/75 text-lg leading-relaxed mb-10">Join thousands of students who trust EduPortal for a seamless academic experience from enrollment to graduation.</p>
+                <!-- Stats -->
+                <div class="grid grid-cols-3 gap-4">
+                    <div class="bg-white/15 backdrop-blur rounded-xl p-4 text-center"><div class="text-2xl font-extrabold">50K+</div><div class="text-xs text-white/70 mt-1">Students</div></div>
+                    <div class="bg-white/15 backdrop-blur rounded-xl p-4 text-center"><div class="text-2xl font-extrabold">200+</div><div class="text-xs text-white/70 mt-1">Courses</div></div>
+                    <div class="bg-white/15 backdrop-blur rounded-xl p-4 text-center"><div class="text-2xl font-extrabold">95%</div><div class="text-xs text-white/70 mt-1">Satisfaction</div></div>
+                </div>
+            </div>
+            <div class="relative z-10 flex items-center gap-3 mt-10">
+                <div class="flex -space-x-3">
+                    <div class="w-10 h-10 rounded-full bg-white/30 border-2 border-white/50 flex items-center justify-center text-xs font-bold">JD</div>
+                    <div class="w-10 h-10 rounded-full bg-white/30 border-2 border-white/50 flex items-center justify-center text-xs font-bold">AK</div>
+                    <div class="w-10 h-10 rounded-full bg-white/30 border-2 border-white/50 flex items-center justify-center text-xs font-bold">MR</div>
+                </div>
+                <p class="text-sm text-white/70">Trusted by students worldwide</p>
+            </div>
+        </div>
+        <!-- Right Panel -->
+        <div class="w-full lg:w-7/12 bg-th-card overflow-y-auto" style="max-height: 100vh;">
+            <div class="p-6 sm:p-10 lg:p-12 xl:p-16 max-w-xl mx-auto animate-slide-up">
+                <div class="lg:hidden flex items-center gap-2.5 mb-8">
+                    <div class="w-10 h-10 rounded-xl flex items-center justify-center text-white font-bold text-sm" style="background: linear-gradient(135deg, var(--gradient-start), var(--gradient-end));">EP</div>
+                    <span class="font-bold text-th-text text-lg">EduPortal</span>
+                </div>
+                <h1 class="text-3xl font-extrabold text-th-text mb-2">Create Account</h1>
+                <p class="text-th-muted mb-8">Fill in your details to get started with your student portal.</p>
+                <form class="reg-form space-y-5" onsubmit="return false;">
+                    <!-- Student Info -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div><label class="form-label">Full Name</label><input type="text" class="fi" placeholder="John Doe" style="border-radius:8px;"></div>
+                        <div><label class="form-label">Email Address</label><input type="email" class="fi" placeholder="john@university.edu" style="border-radius:8px;"></div>
+                        <div><label class="form-label">Phone Number</label><input type="tel" class="fi" placeholder="+1 (555) 000-0000" style="border-radius:8px;"></div>
+                        <div><label class="form-label">Student ID</label><input type="text" class="fi" placeholder="STU-2025-001" style="border-radius:8px;"></div>
+                        <div><label class="form-label">Date of Birth</label><input type="date" class="fi" style="border-radius:8px;"></div>
+                        <div><label class="form-label">Gender</label><select class="fi" style="border-radius:8px;"><option value="">Select gender</option><option>Male</option><option>Female</option><option>Non-binary</option><option>Prefer not to say</option></select></div>
+                    </div>
+                    <!-- Academic Info -->
+                    <div class="p-4 rounded-xl border border-th-border bg-th-bg-s/50">
+                        <p class="text-sm font-bold text-th-text mb-3 flex items-center gap-2"><i data-lucide="book-open" class="w-4 h-4 text-th-accent"></i> Academic Details</p>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <div><label class="form-label text-xs">Department</label><select class="fi text-sm" style="border-radius:8px;padding:10px 14px;"><option value="">Select</option><option>Computer Science</option><option>Electrical Engineering</option><option>Mechanical Engineering</option><option>Civil Engineering</option><option>Business Administration</option><option>Mathematics</option><option>Physics</option><option>Chemistry</option></select></div>
+                            <div><label class="form-label text-xs">Course</label><select class="fi text-sm" style="border-radius:8px;padding:10px 14px;"><option value="">Select</option><option>B.Tech</option><option>B.E.</option><option>B.Sc</option><option>B.Com</option><option>BBA</option><option>M.Tech</option><option>M.Sc</option><option>MBA</option></select></div>
+                            <div><label class="form-label text-xs">Semester</label><select class="fi text-sm" style="border-radius:8px;padding:10px 14px;"><option value="">Select</option><option>1st</option><option>2nd</option><option>3rd</option><option>4th</option><option>5th</option><option>6th</option><option>7th</option><option>8th</option></select></div>
+                            <div><label class="form-label text-xs">Year of Study</label><select class="fi text-sm" style="border-radius:8px;padding:10px 14px;"><option value="">Select</option><option>1st Year</option><option>2nd Year</option><option>3rd Year</option><option>4th Year</option><option>5th Year</option></select></div>
+                        </div>
+                    </div>
+                    <!-- Account Info -->
+                    <div class="space-y-4">
+                        <div><label class="form-label">Username</label><input type="text" class="fi" placeholder="johndoe2025" style="border-radius:8px;"></div>
+                        <div><label class="form-label">Password</label>
+                            <div class="pw-wrap"><input type="password" class="fi pw-strength" placeholder="Create a strong password" style="border-radius:8px;"><button type="button" class="pw-toggle" aria-label="Toggle password"><i data-lucide="eye" class="w-5 h-5"></i></button></div>
+                            <div class="str-meter"><div class="str-bar"></div><div class="str-bar"></div><div class="str-bar"></div><div class="str-bar"></div></div>
+                            <div class="str-text"></div>
+                        </div>
+                        <div><label class="form-label">Confirm Password</label>
+                            <div class="pw-wrap"><input type="password" class="fi" placeholder="Repeat your password" style="border-radius:8px;"><button type="button" class="pw-toggle" aria-label="Toggle password"><i data-lucide="eye" class="w-5 h-5"></i></button></div>
+                        </div>
+                    </div>
+                    <!-- Photo Upload -->
+                    <div class="file-zone" role="button" tabindex="0" aria-label="Upload profile photo" style="border-radius:8px; padding:16px;">
+                        <input type="file" accept="image/*" class="hidden">
+                        <div class="flex items-center gap-3">
+                            <div class="w-12 h-12 rounded-full bg-th-accent-l flex items-center justify-center flex-shrink-0"><i data-lucide="camera" class="w-5 h-5 text-th-accent"></i></div>
+                            <div class="text-left"><p class="text-sm text-th-text font-medium">Upload Profile Photo</p><p class="text-xs text-th-muted">PNG, JPG up to 5MB</p></div>
+                        </div>
+                    </div>
+                    <!-- Checkboxes -->
+                    <div class="space-y-2.5">
+                        <label class="flex items-start gap-3 cursor-pointer"><input type="checkbox" class="cbox mt-0.5"><span class="text-sm text-th-text-s">I agree to the <a href="#" class="text-th-accent font-medium hover:underline">Terms & Conditions</a></span></label>
+                        <label class="flex items-start gap-3 cursor-pointer"><input type="checkbox" class="cbox mt-0.5" checked><span class="text-sm text-th-text-s">Subscribe to newsletter</span></label>
+                    </div>
+                    <!-- Submit -->
+                    <button type="submit" class="btn-primary w-full ripple-btn submit-btn" style="border-radius:8px; padding:14px; background: linear-gradient(135deg, var(--gradient-start), var(--gradient-end)); box-shadow: 0 4px 16px rgba(0,0,0,0.15);"><i data-lucide="arrow-right" class="w-5 h-5"></i> Get Started</button>
+                    <p class="text-center text-sm text-th-muted">Already have an account? <a href="#" class="text-th-accent font-semibold hover:underline">Sign in</a></p>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ========== DESIGN 3: MATERIAL DESIGN ========== -->
+<section id="design3" class="design-panel pt-20 pb-12 px-4">
+    <div class="max-w-xl mx-auto animate-slide-up">
+        <div class="mat-4 rounded-2xl bg-th-card p-6 sm:p-10 overflow-hidden relative">
+            <!-- Accent top bar -->
+            <div class="absolute top-0 left-0 right-0 h-1.5" style="background: linear-gradient(90deg, var(--gradient-start), var(--gradient-end));"></div>
+
+            <div class="flex items-center gap-3 mb-2 mt-2">
+                <div class="w-11 h-11 rounded-xl flex items-center justify-center text-white mat-1" style="background: var(--accent);"><i data-lucide="graduation-cap" class="w-6 h-6"></i></div>
+                <div>
+                    <h1 class="text-xl font-bold text-th-text">Student Registration</h1>
+                    <p class="text-xs text-th-muted">EduPortal Platform</p>
+                </div>
+            </div>
+            <p class="text-sm text-th-muted mb-6 ml-14">Complete the form below to create your student account.</p>
+
+            <form class="reg-form space-y-5" onsubmit="return false;">
+                <!-- Personal Info -->
+                <div class="space-y-1">
+                    <p class="text-xs font-bold uppercase tracking-wider text-th-accent mb-2">Personal Information</p>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-4">
+                        <div class="fl-group"><input type="text" placeholder=" " required><label>Full Name</label></div>
+                        <div class="fl-group"><input type="email" placeholder=" " required><label>Email Address</label></div>
+                        <div class="fl-group"><input type="tel" placeholder=" "><label>Phone Number</label></div>
+                        <div class="fl-group"><input type="text" placeholder=" "><label>Student ID</label></div>
+                        <div class="fl-group"><input type="date" placeholder=" "><label>Date of Birth</label></div>
+                        <div class="fl-group"><select required><option value="" disabled selected></option><option>Male</option><option>Female</option><option>Non-binary</option><option>Prefer not to say</option></select><label>Gender</label></div>
+                    </div>
+                </div>
+                <!-- Academic Info -->
+                <div class="space-y-1">
+                    <p class="text-xs font-bold uppercase tracking-wider text-th-accent mb-2">Academic Information</p>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-4">
+                        <div class="fl-group"><select required><option value="" disabled selected></option><option>Computer Science</option><option>Electrical Engineering</option><option>Mechanical Engineering</option><option>Civil Engineering</option><option>Business Administration</option><option>Mathematics</option><option>Physics</option><option>Chemistry</option></select><label>Department</label></div>
+                        <div class="fl-group"><select required><option value="" disabled selected></option><option>B.Tech</option><option>B.E.</option><option>B.Sc</option><option>B.Com</option><option>BBA</option><option>M.Tech</option><option>M.Sc</option><option>MBA</option></select><label>Course</label></div>
+                        <div class="fl-group"><select required><option value="" disabled selected></option><option>1st</option><option>2nd</option><option>3rd</option><option>4th</option><option>5th</option><option>6th</option><option>7th</option><option>8th</option></select><label>Semester</label></div>
+                        <div class="fl-group"><select required><option value="" disabled selected></option><option>1st Year</option><option>2nd Year</option><option>3rd Year</option><option>4th Year</option><option>5th Year</option></select><label>Year of Study</label></div>
+                    </div>
+                </div>
+                <!-- Account Info -->
+                <div class="space-y-1">
+                    <p class="text-xs font-bold uppercase tracking-wider text-th-accent mb-2">Account Setup</p>
+                    <div class="fl-group"><input type="text" placeholder=" "><label>Username</label></div>
+                    <div class="fl-group relative"><input type="password" placeholder=" " class="pw-strength" id="matPw"><label>Password</label><button type="button" class="pw-toggle" style="top:30%; right:4px;" aria-label="Toggle password"><i data-lucide="eye" class="w-5 h-5"></i></button></div>
+                    <div class="str-meter ml-1"><div class="str-bar"></div><div class="str-bar"></div><div class="str-bar"></div><div class="str-bar"></div></div>
+                    <div class="str-text ml-1"></div>
+                    <div class="fl-group relative"><input type="password" placeholder=" " id="matPwC"><label>Confirm Password</label><button type="button" class="pw-toggle" style="top:30%; right:4px;" aria-label="Toggle password"><i data-lucide="eye" class="w-5 h-5"></i></button></div>
+                </div>
+                <!-- Photo Upload -->
+                <div class="file-zone" role="button" tabindex="0" aria-label="Upload profile photo" style="border-radius:8px; padding:16px; border-style: dashed;">
+                    <input type="file" accept="image/*" class="hidden">
+                    <div class="flex items-center gap-3 justify-center">
+                        <i data-lucide="image-plus" class="w-5 h-5 text-th-muted"></i>
+                        <span class="text-sm text-th-muted">Upload profile photo</span>
+                    </div>
+                </div>
+                <!-- Checkboxes -->
+                <div class="space-y-2.5">
+                    <label class="flex items-center gap-3 cursor-pointer"><input type="checkbox" class="cbox"><span class="text-sm text-th-text-s">I agree to the <a href="#" class="text-th-accent font-medium hover:underline">Terms & Conditions</a></span></label>
+                    <label class="flex items-center gap-3 cursor-pointer"><input type="checkbox" class="cbox" checked><span class="text-sm text-th-text-s">Subscribe to newsletter</span></label>
+                </div>
+                <!-- Buttons -->
+                <div class="flex gap-3 pt-2">
+                    <button type="submit" class="btn-primary flex-1 ripple-btn submit-btn mat-1" style="border-radius:8px;"><i data-lucide="check" class="w-5 h-5"></i> Register</button>
+                    <button type="button" class="btn-outline" style="border-radius:8px;">Clear</button>
+                </div>
+                <p class="text-center text-sm text-th-muted">Already registered? <a href="#" class="text-th-accent font-semibold hover:underline">Sign in</a></p>
+            </form>
+        </div>
+    </div>
+</section>
+
+<!-- ========== DESIGN 4: DASHBOARD ========== -->
+<section id="design4" class="design-panel pt-16">
+    <div class="flex min-h-screen">
+        <!-- Sidebar Overlay (mobile) -->
+        <div id="sidebarOverlay" class="sidebar-overlay" onclick="closeSidebar()"></div>
+        <!-- Sidebar -->
+        <aside id="d4Sidebar" class="fixed lg:sticky top-16 left-0 w-64 h-[calc(100vh-4rem)] bg-th-card border-r border-th-border z-40 flex-shrink-0 overflow-y-auto transform -translate-x-full lg:translate-x-0 transition-transform duration-300">
+            <div class="p-5">
+                <div class="flex items-center gap-3 mb-8">
+                    <div class="w-10 h-10 rounded-xl flex items-center justify-center text-white font-bold text-sm" style="background: linear-gradient(135deg, var(--gradient-start), var(--gradient-end));">EP</div>
+                    <div><p class="font-bold text-th-text text-sm">EduPortal</p><p class="text-xs text-th-muted">Admin Panel</p></div>
+                </div>
+                <nav class="space-y-1 mb-8">
+                    <a href="#" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm text-th-text-s hover:bg-th-accent-l transition-colors"><i data-lucide="layout-dashboard" class="w-4 h-4"></i> Dashboard</a>
+                    <a href="#" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm bg-th-accent-l text-th-accent font-semibold"><i data-lucide="user-plus" class="w-4 h-4"></i> Registration</a>
+                    <a href="#" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm text-th-text-s hover:bg-th-accent-l transition-colors"><i data-lucide="book-open" class="w-4 h-4"></i> Courses</a>
+                    <a href="#" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm text-th-text-s hover:bg-th-accent-l transition-colors"><i data-lucide="users" class="w-4 h-4"></i> Students</a>
+                    <a href="#" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm text-th-text-s hover:bg-th-accent-l transition-colors"><i data-lucide="bar-chart-3" class="w-4 h-4"></i> Grades</a>
+                    <a href="#" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm text-th-text-s hover:bg-th-accent-l transition-colors"><i data-lucide="settings" class="w-4 h-4"></i> Settings</a>
+                </nav>
+                <!-- Quick Stats Widget -->
+                <div class="bg-th-accent-l rounded-xl p-4 mb-4">
+                    <p class="text-xs font-bold text-th-accent mb-3 uppercase tracking-wider">Quick Stats</p>
+                    <div class="space-y-3">
+                        <div class="flex justify-between text-sm"><span class="text-th-text-s">Total Students</span><span class="font-bold text-th-text">12,482</span></div>
+                        <div class="flex justify-between text-sm"><span class="text-th-text-s">New This Month</span><span class="font-bold text-th-accent">+348</span></div>
+                        <div class="flex justify-between text-sm"><span class="text-th-text-s">Active Courses</span><span class="font-bold text-th-text">206</span></div>
+                    </div>
+                </div>
+                <!-- Upcoming Widget -->
+                <div class="bg-th-bg-s rounded-xl p-4">
+                    <p class="text-xs font-bold text-th-text-s mb-3 uppercase tracking-wider">Upcoming</p>
+                    <div class="space-y-2.5">
+                        <div class="flex gap-2.5 items-start"><div class="w-2 h-2 rounded-full mt-1.5 flex-shrink-0" style="background: var(--accent);"></div><div><p class="text-xs font-medium text-th-text">Registration Deadline</p><p class="text-xs text-th-muted">Jan 30, 2025</p></div></div>
+                        <div class="flex gap-2.5 items-start"><div class="w-2 h-2 rounded-full mt-1.5 flex-shrink-0 bg-amber-500"></div><div><p class="text-xs font-medium text-th-text">Semester Begins</p><p class="text-xs text-th-muted">Feb 5, 2025</p></div></div>
+                    </div>
+                </div>
+            </div>
+        </aside>
+        <!-- Main Content -->
+        <main class="flex-1 min-w-0 overflow-y-auto" style="max-height: 100vh;">
+            <div class="p-4 sm:p-6 lg:p-8 animate-slide-up">
+                <!-- Mobile menu button -->
+                <button onclick="openSidebar()" class="lg:hidden mb-4 p-2 rounded-lg border border-th-border text-th-text" aria-label="Open menu"><i data-lucide="menu" class="w-5 h-5"></i></button>
+                <!-- Breadcrumb -->
+                <div class="flex items-center gap-2 text-sm text-th-muted mb-4">
+                    <a href="#" class="hover:text-th-accent transition-colors">Home</a>
+                    <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                    <span class="text-th-text font-medium">New Registration</span>
+                </div>
+                <h1 class="text-2xl font-extrabold text-th-text mb-1">New Student Registration</h1>
+                <p class="text-th-muted text-sm mb-6">Add a new student to the EduPortal system.</p>
+
+                <div class="grid grid-cols-1 xl:grid-cols-3 gap-6">
+                    <!-- Form Column -->
+                    <div class="xl:col-span-2 space-y-6">
+                        <div class="bg-th-card rounded-xl border border-th-border p-5 sm:p-6" style="box-shadow: var(--shadow-sm);">
+                            <h3 class="text-base font-bold text-th-text mb-4 flex items-center gap-2"><i data-lucide="user" class="w-4 h-4 text-th-accent"></i> Student Information</h3>
+                            <form class="reg-form" onsubmit="return false;">
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
+                                    <div><label class="form-label">Full Name</label><input type="text" class="fi" placeholder="John Doe" style="border-radius:8px;"></div>
+                                    <div><label class="form-label">Email Address</label><input type="email" class="fi" placeholder="john@university.edu" style="border-radius:8px;"></div>
+                                    <div><label class="form-label">Phone Number</label><input type="tel" class="fi" placeholder="+1 (555) 000-0000" style="border-radius:8px;"></div>
+                                    <div><label class="form-label">Student ID</label><input type="text" class="fi" placeholder="STU-2025-001" style="border-radius:8px;"></div>
+                                    <div><label class="form-label">Date of Birth</label><input type="date" class="fi" style="border-radius:8px;"></div>
+                                    <div><label class="form-label">Gender</label><select class="fi" style="border-radius:8px;"><option value="">Select</option><option>Male</option><option>Female</option><option>Non-binary</option><option>Prefer not to say</option></select></div>
+                                </div>
+
+                                <h3 class="text-base font-bold text-th-text mb-4 flex items-center gap-2"><i data-lucide="book-open" class="w-4 h-4 text-th-accent"></i> Academic Information</h3>
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
+                                    <div><label class="form-label">Department</label><select class="fi" style="border-radius:8px;"><option value="">Select</option><option>Computer Science</option><option>Electrical Engineering</option><option>Mechanical Engineering</option><option>Civil Engineering</option><option>Business Administration</option><option>Mathematics</option><option>Physics</option><option>Chemistry</option></select></div>
+                                    <div><label class="form-label">Course</label><select class="fi" style="border-radius:8px;"><option value="">Select</option><option>B.Tech</option><option>B.E.</option><option>B.Sc</option><option>B.Com</option><option>BBA</option><option>M.Tech</option><option>M.Sc</option><option>MBA</option></select></div>
+                                    <div><label class="form-label">Semester</label><select class="fi" style="border-radius:8px;"><option value="">Select</option><option>1st</option><option>2nd</option><option>3rd</option><option>4th</option><option>5th</option><option>6th</option><option>7th</option><option>8th</option></select></div>
+                                    <div><label class="form-label">Year of Study</label><select class="fi" style="border-radius:8px;"><option value="">Select</option><option>1st Year</option><option>2nd Year</option><option>3rd Year</option><option>4th Year</option><option>5th Year</option></select></div>
+                                </div>
+
+                                <h3 class="text-base font-bold text-th-text mb-4 flex items-center gap-2"><i data-lucide="shield" class="w-4 h-4 text-th-accent"></i> Account Information</h3>
+                                <div class="space-y-4 mb-6">
+                                    <div class="sm:w-1/2"><label class="form-label">Username</label><input type="text" class="fi" placeholder="johndoe2025" style="border-radius:8px;"></div>
+                                    <div class="sm:w-1/2"><label class="form-label">Password</label>
+                                        <div class="pw-wrap"><input type="password" class="fi pw-strength" placeholder="Strong password" style="border-radius:8px;"><button type="button" class="pw-toggle" aria-label="Toggle password"><i data-lucide="eye" class="w-5 h-5"></i></button></div>
+                                        <div class="str-meter"><div class="str-bar"></div><div class="str-bar"></div><div class="str-bar"></div><div class="str-bar"></div></div>
+                                        <div class="str-text"></div>
+                                    </div>
+                                    <div class="sm:w-1/2"><label class="form-label">Confirm Password</label>
+                                        <div class="pw-wrap"><input type="password" class="fi" placeholder="Repeat password" style="border-radius:8px;"><button type="button" class="pw-toggle" aria-label="Toggle password"><i data-lucide="eye" class="w-5 h-5"></i></button></div>
+                                    </div>
+                                </div>
+
+                                <h3 class="text-base font-bold text-th-text mb-4 flex items-center gap-2"><i data-lucide="camera" class="w-4 h-4 text-th-accent"></i> Profile Photo</h3>
+                                <div class="file-zone mb-6" role="button" tabindex="0" aria-label="Upload photo" style="border-radius:8px; padding:16px;">
+                                    <input type="file" accept="image/*" class="hidden">
+                                    <div class="flex items-center gap-3">
+                                        <div class="w-14 h-14 rounded-full bg-th-bg-s border-2 border-dashed border-th-border flex items-center justify-center"><i data-lucide="user" class="w-6 h-6 text-th-muted"></i></div>
+                                        <div class="text-left"><p class="text-sm font-medium text-th-text">Upload Photo</p><p class="text-xs text-th-muted">Click to browse or drag a file here</p></div>
+                                    </div>
+                                </div>
+
+                                <div class="space-y-2.5 mb-6">
+                                    <label class="flex items-center gap-3 cursor-pointer"><input type="checkbox" class="cbox"><span class="text-sm text-th-text-s">I agree to the <a href="#" class="text-th-accent hover:underline">Terms & Conditions</a></span></label>
+                                    <label class="flex items-center gap-3 cursor-pointer"><input type="checkbox" class="cbox" checked><span class="text-sm text-th-text-s">Subscribe to newsletter</span></label>
+                                </div>
+
+                                <div class="flex gap-3">
+                                    <button type="submit" class="btn-primary ripple-btn submit-btn" style="border-radius:8px;"><i data-lucide="save" class="w-5 h-5"></i> Register Student</button>
+                                    <button type="button" class="btn-outline" style="border-radius:8px;">Cancel</button>
+                                </div>
+                                <p class="text-sm text-th-muted mt-4">Returning student? <a href="#" class="text-th-accent font-semibold hover:underline">Sign in to your account</a></p>
+                            </form>
+                        </div>
+                    </div>
+                    <!-- Side Widgets -->
+                    <div class="space-y-5">
+                        <!-- Progress Widget -->
+                        <div class="bg-th-card rounded-xl border border-th-border p-5" style="box-shadow: var(--shadow-sm);">
+                            <p class="text-sm font-bold text-th-text mb-4">Registration Progress</p>
+                            <div class="space-y-3">
+                                <div class="flex items-center gap-3"><div class="w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold text-white" style="background: var(--accent);">1</div><span class="text-sm text-th-text-s">Personal Info</span></div>
+                                <div class="flex items-center gap-3"><div class="w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold text-th-muted bg-th-bg-s">2</div><span class="text-sm text-th-muted">Academic Info</span></div>
+                                <div class="flex items-center gap-3"><div class="w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold text-th-muted bg-th-bg-s">3</div><span class="text-sm text-th-muted">Account Setup</span></div>
+                                <div class="flex items-center gap-3"><div class="w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold text-th-muted bg-th-bg-s">4</div><span class="text-sm text-th-muted">Photo Upload</span></div>
+                                <div class="flex items-center gap-3"><div class="w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold text-th-muted bg-th-bg-s">5</div><span class="text-sm text-th-muted">Confirmation</span></div>
+                            </div>
+                            <div class="mt-4 h-2 bg-th-bg-s rounded-full overflow-hidden"><div class="h-full rounded-full transition-all duration-500" style="width: 20%; background: var(--accent);"></div></div>
+                            <p class="text-xs text-th-muted mt-2">20% Complete</p>
+                        </div>
+                        <!-- Help Widget -->
+                        <div class="bg-th-card rounded-xl border border-th-border p-5" style="box-shadow: var(--shadow-sm);">
+                            <p class="text-sm font-bold text-th-text mb-3">Need Help?</p>
+                            <p class="text-xs text-th-muted mb-4">Contact the admissions office for assistance with your registration.</p>
+                            <div class="space-y-2.5">
+                                <div class="flex items-center gap-2.5 text-sm text-th-text-s"><i data-lucide="mail" class="w-4 h-4 text-th-accent"></i> admissions@eduportal.edu</div>
+                                <div class="flex items-center gap-2.5 text-sm text-th-text-s"><i data-lucide="phone" class="w-4 h-4 text-th-accent"></i> +1 (555) 123-4567</div>
+                                <div class="flex items-center gap-2.5 text-sm text-th-text-s"><i data-lucide="clock" class="w-4 h-4 text-th-accent"></i> Mon-Fri, 9AM - 5PM</div>
+                            </div>
+                        </div>
+                        <!-- Requirements Widget -->
+                        <div class="bg-th-accent-l rounded-xl p-5">
+                            <p class="text-sm font-bold text-th-accent mb-3">Password Requirements</p>
+                            <ul class="space-y-2 text-xs text-th-text-s">
+                                <li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-3.5 h-3.5 text-th-accent"></i> Minimum 8 characters</li>
+                                <li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-3.5 h-3.5 text-th-accent"></i> One uppercase letter</li>
+                                <li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-3.5 h-3.5 text-th-accent"></i> One number</li>
+                                <li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-3.5 h-3.5 text-th-accent"></i> One special character</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+</section>
+
+<!-- ========== DESIGN 5: MULTI-STEP WIZARD ========== -->
+<section id="design5" class="design-panel pt-20 pb-12 px-4">
+    <div class="max-w-3xl mx-auto animate-slide-up">
+        <div class="bg-th-card rounded-2xl border border-th-border overflow-hidden" style="box-shadow: var(--shadow-lg);">
+            <!-- Header -->
+            <div class="p-6 sm:p-8 pb-0">
+                <div class="flex items-center gap-3 mb-6">
+                    <div class="w-11 h-11 rounded-xl flex items-center justify-center text-white" style="background: linear-gradient(135deg, var(--gradient-start), var(--gradient-end));"><i data-lucide="graduation-cap" class="w-6 h-6"></i></div>
+                    <div><h1 class="text-xl font-bold text-th-text">Student Registration</h1><p class="text-xs text-th-muted">Complete all steps to create your account</p></div>
+                </div>
+                <!-- Step Indicators -->
+                <div class="flex items-center justify-between mb-2 relative">
+                    <div class="absolute top-5 left-8 right-8 h-0.5 bg-th-border z-0"></div>
+                    <div id="wizProgressLine" class="absolute top-5 left-8 h-0.5 z-0 transition-all duration-500" style="width: 0%; background: var(--accent);"></div>
+                    <div class="wiz-ind flex flex-col items-center z-10" data-step="1">
+                        <div class="w-10 h-10 rounded-full flex items-center justify-center text-sm font-bold border-2 transition-all duration-300" style="border-color: var(--accent); background: var(--accent); color: #fff;">1</div>
+                        <span class="text-xs mt-1.5 font-semibold text-th-accent hidden sm:block">Personal</span>
+                    </div>
+                    <div class="wiz-ind flex flex-col items-center z-10" data-step="2">
+                        <div class="w-10 h-10 rounded-full flex items-center justify-center text-sm font-bold border-2 transition-all duration-300" style="border-color: var(--border); background: var(--card); color: var(--muted);">2</div>
+                        <span class="text-xs mt-1.5 font-medium text-th-muted hidden sm:block">Academic</span>
+                    </div>
+                    <div class="wiz-ind flex flex-col items-center z-10" data-step="3">
+                        <div class="w-10 h-10 rounded-full flex items-center justify-center text-sm font-bold border-2 transition-all duration-300" style="border-color: var(--border); background: var(--card); color: var(--muted);">3</div>
+                        <span class="text-xs mt-1.5 font-medium text-th-muted hidden sm:block">Account</span>
+                    </div>
+                    <div class="wiz-ind flex flex-col items-center z-10" data-step="4">
+                        <div class="w-10 h-10 rounded-full flex items-center justify-center text-sm font-bold border-2 transition-all duration-300" style="border-color: var(--border); background: var(--card); color: var(--muted);">4</div>
+                        <span class="text-xs mt-1.5 font-medium text-th-muted hidden sm:block">Review</span>
+                    </div>
+                </div>
+                <!-- Progress Bar -->
+                <div class="h-1.5 bg-th-bg-s rounded-full overflow-hidden mb-6"><div id="wizBar" class="h-full rounded-full transition-all duration-500" style="width: 25%; background: linear-gradient(90deg, var(--gradient-start), var(--gradient-end));"></div></div>
+            </div>
+
+            <!-- Step Content -->
+            <div class="px-6 sm:px-8 pb-6 sm:pb-8">
+                <form class="reg-form" onsubmit="return false;">
+                    <!-- Step 1: Personal -->
+                    <div id="wizStep1" class="wiz-step active">
+                        <h2 class="text-lg font-bold text-th-text mb-1">Personal Information</h2>
+                        <p class="text-sm text-th-muted mb-5">Tell us about yourself.</p>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div><label class="form-label">Full Name</label><input type="text" class="fi" id="w_name" placeholder="John Doe"></div>
+                            <div><label class="form-label">Email Address</label><input type="email" class="fi" id="w_email" placeholder="john@university.edu"></div>
+                            <div><label class="form-label">Phone Number</label><input type="tel" class="fi" id="w_phone" placeholder="+1 (555) 000-0000"></div>
+                            <div><label class="form-label">Student ID</label><input type="text" class="fi" id="w_sid" placeholder="STU-2025-001"></div>
+                            <div><label class="form-label">Date of Birth</label><input type="date" class="fi" id="w_dob"></div>
+                            <div><label class="form-label">Gender</label><select class="fi" id="w_gender"><option value="">Select</option><option>Male</option><option>Female</option><option>Non-binary</option><option>Prefer not to say</option></select></div>
+                        </div>
+                    </div>
+                    <!-- Step 2: Academic -->
+                    <div id="wizStep2" class="wiz-step">
+                        <h2 class="text-lg font-bold text-th-text mb-1">Academic Information</h2>
+                        <p class="text-sm text-th-muted mb-5">Provide your academic details.</p>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div><label class="form-label">Department</label><select class="fi" id="w_dept"><option value="">Select</option><option>Computer Science</option><option>Electrical Engineering</option><option>Mechanical Engineering</option><option>Civil Engineering</option><option>Business Administration</option><option>Mathematics</option><option>Physics</option><option>Chemistry</option></select></div>
+                            <div><label class="form-label">Course</label><select class="fi" id="w_course"><option value="">Select</option><option>B.Tech</option><option>B.E.</option><option>B.Sc</option><option>B.Com</option><option>BBA</option><option>M.Tech</option><option>M.Sc</option><option>MBA</option></select></div>
+                            <div><label class="form-label">Semester</label><select class="fi" id="w_sem"><option value="">Select</option><option>1st</option><option>2nd</option><option>3rd</option><option>4th</option><option>5th</option><option>6th</option><option>7th</option><option>8th</option></select></div>
+                            <div><label class="form-label">Year of Study</label><select class="fi" id="w_year"><option value="">Select</option><option>1st Year</option><option>2nd Year</option><option>3rd Year</option><option>4th Year</option><option>5th Year</option></select></div>
+                        </div>
+                    </div>
+                    <!-- Step 3: Account -->
+                    <div id="wizStep3" class="wiz-step">
+                        <h2 class="text-lg font-bold text-th-text mb-1">Account Setup</h2>
+                        <p class="text-sm text-th-muted mb-5">Create your login credentials.</p>
+                        <div class="space-y-4">
+                            <div><label class="form-label">Username</label><input type="text" class="fi" id="w_user" placeholder="johndoe2025"></div>
+                            <div><label class="form-label">Password</label>
+                                <div class="pw-wrap"><input type="password" class="fi pw-strength" id="w_pw" placeholder="Create a strong password"><button type="button" class="pw-toggle" aria-label="Toggle password"><i data-lucide="eye" class="w-5 h-5"></i></button></div>
+                                <div class="str-meter"><div class="str-bar"></div><div class="str-bar"></div><div class="str-bar"></div><div class="str-bar"></div></div>
+                                <div class="str-text"></div>
+                            </div>
+                            <div><label class="form-label">Confirm Password</label>
+                                <div class="pw-wrap"><input type="password" class="fi" id="w_pwc" placeholder="Repeat your password"><button type="button" class="pw-toggle" aria-label="Toggle password"><i data-lucide="eye" class="w-5 h-5"></i></button></div>
+                            </div>
+                            <div>
+                                <label class="form-label">Profile Photo</label>
+                                <div class="file-zone" role="button" tabindex="0" aria-label="Upload photo" style="padding:16px;">
+                                    <input type="file" accept="image/*" class="hidden">
+                                    <div class="flex items-center gap-3 justify-center"><i data-lucide="upload-cloud" class="w-5 h-5 text-th-muted"></i><span class="text-sm text-th-muted">Click to upload photo</span></div>
+                                </div>
+                            </div>
+                            <div class="space-y-2.5">
+                                <label class="flex items-center gap-3 cursor-pointer"><input type="checkbox" class="cbox" id="w_terms"><span class="text-sm text-th-text-s">I agree to the <a href="#" class="text-th-accent hover:underline">Terms & Conditions</a></span></label>
+                                <label class="flex items-center gap-3 cursor-pointer"><input type="checkbox" class="cbox" id="w_news" checked><span class="text-sm text-th-text-s">Subscribe to newsletter</span></label>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Step 4: Review -->
+                    <div id="wizStep4" class="wiz-step">
+                        <h2 class="text-lg font-bold text-th-text mb-1">Review & Submit</h2>
+                        <p class="text-sm text-th-muted mb-5">Please verify your information before submitting.</p>
+                        <div class="space-y-4" id="reviewContent">
+                            <div class="bg-th-bg-s rounded-xl p-4">
+                                <p class="text-xs font-bold uppercase tracking-wider text-th-accent mb-3">Personal Information</p>
+                                <div class="grid grid-cols-2 gap-y-2 gap-x-4 text-sm" id="reviewPersonal"><p class="text-th-muted">No data entered</p></div>
+                            </div>
+                            <div class="bg-th-bg-s rounded-xl p-4">
+                                <p class="text-xs font-bold uppercase tracking-wider text-th-accent mb-3">Academic Information</p>
+                                <div class="grid grid-cols-2 gap-y-2 gap-x-4 text-sm" id="reviewAcademic"><p class="text-th-muted">No data entered</p></div>
+                            </div>
+                            <div class="bg-th-bg-s rounded-xl p-4">
+                                <p class="text-xs font-bold uppercase tracking-wider text-th-accent mb-3">Account Information</p>
+                                <div class="grid grid-cols-2 gap-y-2 gap-x-4 text-sm" id="reviewAccount"><p class="text-th-muted">No data entered</p></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Navigation -->
+                    <div class="flex justify-between mt-6 pt-5 border-t border-th-border">
+                        <button type="button" id="wizPrev" class="btn-outline" style="border-radius:10px;" onclick="wizNav(-1)" disabled><i data-lucide="arrow-left" class="w-4 h-4"></i> Previous</button>
+                        <button type="button" id="wizNext" class="btn-primary ripple-btn" style="border-radius:10px;" onclick="wizNav(1)">Next <i data-lucide="arrow-right" class="w-4 h-4"></i></button>
+                    </div>
+                </form>
+                <p class="text-center text-sm text-th-muted mt-4">Already registered? <a href="#" class="text-th-accent font-semibold hover:underline">Sign in</a></p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ========== THEME SWITCHER ========== -->
+<div class="fixed bottom-5 right-5 z-50">
+    <button id="themeToggleBtn" class="w-12 h-12 rounded-full flex items-center justify-center text-white border-0 cursor-pointer" style="background: linear-gradient(135deg, var(--gradient-start), var(--gradient-end)); box-shadow: 0 4px 16px rgba(0,0,0,0.2);" aria-label="Toggle theme panel">
+        <i data-lucide="palette" class="w-5 h-5"></i>
+    </button>
+    <div id="themePanel" class="hidden absolute bottom-16 right-0 w-56 bg-th-card rounded-xl border border-th-border p-2" style="box-shadow: var(--shadow-lg);">
+        <p class="text-xs font-bold text-th-muted uppercase tracking-wider px-3 py-2">Theme</p>
+        <button class="theme-btn active-theme" data-set-theme="academic-blue"><span class="theme-dot" style="background: #2563eb;"></span> Academic Blue</button>
+        <button class="theme-btn" data-set-theme="emerald-campus"><span class="theme-dot" style="background: #059669;"></span> Emerald Campus</button>
+        <button class="theme-btn" data-set-theme="dark-scholar"><span class="theme-dot" style="background: #1e293b; border-color:#3b82f6;"></span> Dark Scholar</button>
+        <button class="theme-btn" data-set-theme="royal-purple"><span class="theme-dot" style="background: #8b5cf6;"></span> Royal Purple</button>
+    </div>
+</div>
+
+<!-- ========== TOAST CONTAINER ========== -->
+<div id="toastContainer" class="fixed bottom-5 left-5 z-50 flex flex-col gap-3"></div>
+
+<!-- ========== SCRIPTS ========== -->
+<script>
+    // ===== Theme System =====
+    const html = document.documentElement;
+    const savedTheme = localStorage.getItem('eduportal-theme') || 'academic-blue';
+    html.setAttribute('data-theme', savedTheme);
+    updateThemeButtons(savedTheme);
+
+    function setTheme(theme) {
+        html.setAttribute('data-theme', theme);
+        localStorage.setItem('eduportal-theme', theme);
+        updateThemeButtons(theme);
+    }
+    function updateThemeButtons(theme) {
+        document.querySelectorAll('[data-set-theme]').forEach(b => {
+            b.classList.toggle('active-theme', b.dataset.setTheme === theme);
+        });
+    }
+
+    // Theme panel toggle
+    const themeToggleBtn = document.getElementById('themeToggleBtn');
+    const themePanel = document.getElementById('themePanel');
+    themeToggleBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        themePanel.classList.toggle('hidden');
+    });
+    document.addEventListener('click', (e) => {
+        if (!themePanel.contains(e.target) && e.target !== themeToggleBtn) {
+            themePanel.classList.add('hidden');
+        }
+    });
+    document.querySelectorAll('[data-set-theme]').forEach(btn => {
+        btn.addEventListener('click', () => setTheme(btn.dataset.setTheme));
+    });
+
+    // ===== Design Tab Switching =====
+    const descriptions = {
+        1: 'Modern University Portal — Glassmorphism Design',
+        2: 'Split Screen Registration — EdTech Style',
+        3: 'Material Design — Google-Inspired',
+        4: 'Dashboard Registration — Student Portal',
+        5: 'Multi-Step Wizard — Premium Onboarding'
+    };
+    const descEl = document.getElementById('designDesc');
+
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+            const n = btn.dataset.design;
+            // Update tabs
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            // Update panels
+            document.querySelectorAll('.design-panel').forEach(p => p.classList.remove('active'));
+            document.getElementById('design' + n).classList.add('active');
+            // Update description
+            descEl.style.opacity = '0';
+            setTimeout(() => { descEl.textContent = descriptions[n]; descEl.style.opacity = '1'; }, 150);
+            // Re-init icons for newly visible panel
+            lucide.createIcons();
+        });
+    });
+
+    // ===== Password Toggle =====
+    document.querySelectorAll('.pw-toggle').forEach(btn => {
+        btn.addEventListener('click', () => {
+            const input = btn.parentElement.querySelector('input');
+            const icon = btn.querySelector('[data-lucide]');
+            if (input.type === 'password') {
+                input.type = 'text';
+                icon.setAttribute('data-lucide', 'eye-off');
+            } else {
+                input.type = 'password';
+                icon.setAttribute('data-lucide', 'eye');
+            }
+            lucide.createIcons();
+        });
+    });
+
+    // ===== Password Strength Meter =====
+    document.querySelectorAll('.pw-strength').forEach(input => {
+        input.addEventListener('input', () => {
+            const val = input.value;
+            let s = 0;
+            if (val.length >= 8) s++;
+            if (/[A-Z]/.test(val)) s++;
+            if (/[0-9]/.test(val)) s++;
+            if (/[^A-Za-z0-9]/.test(val)) s++;
+            const labels = ['', 'Weak', 'Fair', 'Good', 'Strong'];
+            const classes = ['', 'weak', 'fair', 'good', 'strong'];
+            const meter = input.closest('.pw-wrap')?.parentElement?.querySelector('.str-meter');
+            const text = input.closest('.pw-wrap')?.parentElement?.querySelector('.str-text');
+            // Also handle material design where structure is different
+            const meterAlt = input.closest('.fl-group')?.parentElement?.querySelector('.str-meter');
+            const textAlt = input.closest('.fl-group')?.parentElement?.querySelector('.str-text');
+            const m = meter || meterAlt;
+            const t = text || textAlt;
+            if (m) {
+                m.querySelectorAll('.str-bar').forEach((bar, i) => {
+                    bar.className = 'str-bar' + (i < s ? ' ' + classes[s] : '');
+                });
+            }
+            if (t) {
+                t.textContent = val.length > 0 ? labels[s] || '' : '';
+                t.style.color = s === 1 ? '#ef4444' : s === 2 ? '#f97316' : s === 3 ? '#eab308' : s === 4 ? '#22c55e' : 'var(--muted)';
+            }
+        });
+    });
+
+    // ===== File Upload =====
+    document.querySelectorAll('.file-zone').forEach(zone => {
+        const input = zone.querySelector('input[type="file"]');
+        zone.addEventListener('click', () => input.click());
+        zone.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); input.click(); } });
+        input.addEventListener('change', () => {
+            if (input.files.length) {
+                zone.classList.add('has-file');
+                const name = input.files[0].name;
+                const iconEl = zone.querySelector('[data-lucide]');
+                const textEls = zone.querySelectorAll('p');
+                if (iconEl) {
+                    iconEl.setAttribute('data-lucide', 'check-circle-2');
+                    lucide.createIcons();
+                }
+                if (textEls.length >= 2) {
+                    textEls[0].textContent = name;
+                    textEls[0].classList.add('text-th-accent', 'font-semibold');
+                    textEls[1].textContent = 'Click to change file';
+                }
+            }
+        });
+    });
+
+    // ===== Ripple Effect =====
+    document.addEventListener('click', (e) => {
+        const btn = e.target.closest('.ripple-btn');
+        if (!btn) return;
+        const circle = document.createElement('span');
+        const d = Math.max(btn.clientWidth, btn.clientHeight);
+        const rect = btn.getBoundingClientRect();
+        circle.style.width = circle.style.height = d + 'px';
+        circle.style.left = (e.clientX - rect.left - d / 2) + 'px';
+        circle.style.top = (e.clientY - rect.top - d / 2) + 'px';
+        circle.classList.add('ripple-effect');
+        btn.appendChild(circle);
+        circle.addEventListener('animationend', () => circle.remove());
+    });
+
+    // ===== Form Submit with Loading =====
+    document.querySelectorAll('.reg-form').forEach(form => {
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const btn = form.querySelector('.submit-btn');
+            if (!btn) return;
+            const originalHTML = btn.innerHTML;
+            btn.disabled = true;
+            btn.innerHTML = '<span class="spinner"></span> Processing...';
+            setTimeout(() => {
+                btn.disabled = false;
+                btn.innerHTML = originalHTML;
+                lucide.createIcons();
+                showToast('Registration submitted successfully!', 'success');
+            }, 2000);
+        });
+    });
+
+    // ===== Toast System =====
+    function showToast(message, type = 'success') {
+        const container = document.getElementById('toastContainer');
+        const toast = document.createElement('div');
+        toast.className = 'toast-item toast-' + type;
+        const iconMap = { success: 'check-circle-2', error: 'x-circle', info: 'info' };
+        toast.innerHTML = '<i data-lucide="' + iconMap[type] + '" class="w-5 h-5 flex-shrink-0"></i><span>' + message + '</span>';
+        container.appendChild(toast);
+        lucide.createIcons();
+        setTimeout(() => {
+            toast.classList.add('removing');
+            toast.addEventListener('animationend', () => toast.remove());
+        }, 3500);
+    }
+
+    // ===== Design 4 Sidebar =====
+    function openSidebar() {
+        document.getElementById('d4Sidebar').style.transform = 'translateX(0)';
+        document.getElementById('sidebarOverlay').classList.add('open');
+    }
+    function closeSidebar() {
+        document.getElementById('d4Sidebar').style.transform = '';
+        document.getElementById('sidebarOverlay').classList.remove('open');
+    }
+
+    // ===== Design 5 Wizard =====
+    let wizStep = 1;
+    const totalSteps = 4;
+
+    function wizNav(dir) {
+        // On step 3 going forward, build review
+        if (wizStep === 3 && dir === 1) buildReview();
+        // On last step, submit
+        if (wizStep === 4 && dir === 1) {
+            const form = document.querySelector('#design5 .reg-form');
+            const btn = document.getElementById('wizNext');
+            const orig = btn.innerHTML;
+            btn.disabled = true;
+            btn.innerHTML = '<span class="spinner"></span> Submitting...';
+            setTimeout(() => {
+                btn.disabled = false;
+                btn.innerHTML = orig;
+                lucide.createIcons();
+                showToast('Registration submitted successfully!', 'success');
+            }, 2000);
+            return;
+        }
+        wizStep = Math.max(1, Math.min(totalSteps, wizStep + dir));
+        updateWizard();
+    }
+
+    function updateWizard() {
+        // Show/hide steps
+        for (let i = 1; i <= totalSteps; i++) {
+            const el = document.getElementById('wizStep' + i);
+            el.classList.toggle('active', i === wizStep);
+        }
+        // Update indicators
+        const inds = document.querySelectorAll('.wiz-ind');
+        inds.forEach(ind => {
+            const s = parseInt(ind.dataset.step);
+            const circle = ind.querySelector('div');
+            const label = ind.querySelector('span');
+            if (s < wizStep) {
+                circle.style.borderColor = 'var(--accent)';
+                circle.style.background = 'var(--accent)';
+                circle.style.color = '#fff';
+                circle.innerHTML = '<i data-lucide="check" class="w-5 h-5"></i>';
+                if (label) { label.className = 'text-xs mt-1.5 font-semibold text-th-accent hidden sm:block'; }
+            } else if (s === wizStep) {
+                circle.style.borderColor = 'var(--accent)';
+                circle.style.background = 'var(--accent)';
+                circle.style.color = '#fff';
+                circle.textContent = s;
+                if (label) { label.className = 'text-xs mt-1.5 font-semibold text-th-accent hidden sm:block'; }
+            } else {
+                circle.style.borderColor = 'var(--border)';
+                circle.style.background = 'var(--card)';
+                circle.style.color = 'var(--muted)';
+                circle.textContent = s;
+                if (label) { label.className = 'text-xs mt-1.5 font-medium text-th-muted hidden sm:block'; }
+            }
+        });
+        // Progress bar
+        const pct = (wizStep / totalSteps) * 100;
+        document.getElementById('wizBar').style.width = pct + '%';
+        // Progress line
+        const linePct = Math.max(0, ((wizStep - 1) / (totalSteps - 1)) * 100);
+        document.getElementById('wizProgressLine').style.width = linePct + '%';
+        // Buttons
+        document.getElementById('wizPrev').disabled = wizStep === 1;
+        const nextBtn = document.getElementById('wizNext');
+        if (wizStep === totalSteps) {
+            nextBtn.innerHTML = '<i data-lucide="send" class="w-4 h-4"></i> Submit';
+        } else {
+            nextBtn.innerHTML = 'Next <i data-lucide="arrow-right" class="w-4 h-4"></i>';
+        }
+        lucide.createIcons();
+    }
+
+    function buildReview() {
+        const v = (id) => document.getElementById(id)?.value || '—';
+        const rv = (id) => { const el = document.getElementById(id); return el?.options?.[el.selectedIndex]?.text || '—'; };
+        document.getElementById('reviewPersonal').innerHTML =
+            row('Full Name', v('w_name')) + row('Email', v('w_email')) + row('Phone', v('w_phone')) +
+            row('Student ID', v('w_sid')) + row('Date of Birth', v('w_dob')) + row('Gender', rv('w_gender'));
+        document.getElementById('reviewAcademic').innerHTML =
+            row('Department', rv('w_dept')) + row('Course', rv('w_course')) + row('Semester', rv('w_sem')) + row('Year', rv('w_year'));
+        document.getElementById('reviewAccount').innerHTML =
+            row('Username', v('w_user')) + row('Password', v('w_pw') ? '••••••••' : '—') +
+            row('Terms Accepted', document.getElementById('w_terms').checked ? 'Yes' : 'No') +
+            row('Newsletter', document.getElementById('w_news').checked ? 'Yes' : 'No');
+    }
+    function row(label, value) {
+        return '<p class="text-th-muted">' + label + '</p><p class="text-th-text font-medium">' + value + '</p>';
+    }
+
+    // ===== Initialize Lucide =====
+    document.addEventListener('DOMContentLoaded', () => {
+        lucide.createIcons();
+    });
+</script>
+</body>
+</html>
